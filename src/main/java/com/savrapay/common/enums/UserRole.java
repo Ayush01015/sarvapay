@@ -10,5 +10,6 @@ public enum UserRole {
     // --- External User Roles (Clients of SarVaPay) ---
     MERCHANT,       // The business owner accepting payments (e.g., a store owner)
     MERCHANT_DEV,   // The merchant's developer (restricted to API keys, webhooks, and logs)
-    CUSTOMER        // The end-user making the payment (if you allow them to save cards/wallets)
+    CUSTOMER   ,     // The end-user making the payment (if you allow them to save cards/wallets)
+    OWNER
 }

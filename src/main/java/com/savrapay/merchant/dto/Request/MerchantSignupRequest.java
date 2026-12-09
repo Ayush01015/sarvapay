@@ -17,7 +17,11 @@ public record MerchantSignupRequest (
         @NotNull(message = "Password is required")
         @Size(min = 8, message = "Password should be atleast 8 characters long")
         String password,
+
+        @Size(max = 50, message = "Business name should not be more than 50 characters")
         String businessName,
+
+        
         BusinessType businessType
 ){
 

@@ -4,11 +4,17 @@ package com.savrapay.merchant.entity;
 import com.savrapay.common.enums.BusinessType;
 import com.savrapay.common.enums.MerchantStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchants")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Merchant {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -20,7 +26,7 @@ public class Merchant {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(nullable = false, length = 15)
+    @Column(length = 15)
     private String contactNumber;
 
     @Column(nullable = false)
@@ -30,12 +36,12 @@ public class Merchant {
     @Column(nullable = false, length = 200)
     private String businessName;
 
-    @Column(nullable = false)
+    @Column(length = 200)
     private String websiteURL;
 
-    @Column(nullable = false)
+    @Column(length = 200, nullable = false)
     @Enumerated(EnumType.STRING)
-    private MerchantStatus merchantStatus;
+    private MerchantStatus status = MerchantStatus.PENDING_KYC;
 
     @Column(length = 20)
     private String gstID;
