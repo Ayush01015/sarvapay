@@ -1,0 +1,16 @@
+package com.savrapay.common.enums;
+
+public enum PaymentEvent {
+    AUTHORIZED_ATTEMPT,
+    AUTHORIZED_SUCCESS,
+    AUTHORIZED_FAILED,
+    CAPTURED_ATTEMPT,
+    CAPTURED_SUCCESS,
+    CAPTURED_FAILED,
+    REFUND_ATTEMPT,
+    REFUND_FAILED,
+    REFUND_COMPLETE,
+    SETTLE,
+    CANCEL,
+    CAPTURE_TIMEOUT
+}

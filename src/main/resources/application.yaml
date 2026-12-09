@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: sarvapay
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sarvapay_db
+    username: sarva_admin
+    password: "A@yu$#575"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
