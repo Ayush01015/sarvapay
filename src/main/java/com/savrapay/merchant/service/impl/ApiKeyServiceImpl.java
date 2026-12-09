@@ -1,6 +1,7 @@
 package com.savrapay.merchant.service.impl;
 
 import com.savrapay.common.exceptions.ResourceNotFoundException;
+import com.savrapay.common.util.RandomizerUtil;
 import com.savrapay.merchant.Repository.ApiKeyRepository;
 import com.savrapay.merchant.Repository.MerchantRepository;
 import com.savrapay.merchant.dto.Request.CreateApiKeyRequest;
@@ -29,12 +30,12 @@ public class ApiKeyServiceImpl implements ApikeyService {
     public ApiKeyCreateResponse create(UUID merchantId, @Valid CreateApiKeyRequest request){
         Merchant merchant = merchantRepository.findById(merchantId).orElseThrow(()-> new ResourceNotFoundException("Merchant",merchantId));
 
-        String keyId = "svp_" + request.environment().name().toUpperCase() + "big random string";
-        String rawSecret = "lkjhgflkjhgfghjk";
+        String keyId = "svp_" + request.environment().name().toUpperCase() + RandomizerUtil.randomBase64(24);
+        String rawSecret = RandomizerUtil.randomBase64(40);
 
         ApiKey apiKey = ApiKey.builder()
                 .merchant(merchant)
-                .keyID(keyId)
+                .keyId(keyId)
                 .keySecretHash(rawSecret)
                 .environment(request.environment())
                 .build();

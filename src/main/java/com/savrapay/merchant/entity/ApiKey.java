@@ -19,30 +19,34 @@ public class ApiKey {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "merchant_id", nullable = false)
     private Merchant merchant;
 
     @Column(nullable = false, length = 50, unique = true)
-    private String keyID;
-
-    @Column(nullable = false, length = 50)
-    private String keySecretHash;
+    private String keyId;
 
     @Column(nullable = false, length = 200)
+    private String keySecretHash;
+
+    @Column(length = 200)
     private String previousKeySecretHash;
 
-    private String webhookSecretHash;
-
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
     private Environment environment;
 
     @Column(nullable = false)
     @Builder.Default
-    private Boolean enabled = true;
+    private boolean enabled = true;
 
-    private LocalDateTime lastUsedAt;
-    private LocalDateTime rotatedAt;
-    private LocalDateTime gracePeriodExpiresAt;
+
+    private java.time.LocalDateTime lastUsedAt;
+    private java.time.LocalDateTime rotatedAt;
+    private java.time.LocalDateTime gracePeriodExpiresAt;
+
+    public boolean isInGracePeriod() {
+        return gracePeriodExpiresAt != null && LocalDateTime.now().isBefore(gracePeriodExpiresAt);
+    }
 
 }
