@@ -11,7 +11,7 @@ import com.savrapay.merchant.dto.Response.MerchantResponse;
 import com.savrapay.merchant.entity.AppUser;
 import com.savrapay.merchant.entity.Merchant;
 import com.savrapay.merchant.service.AuthService;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
